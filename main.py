@@ -5,7 +5,12 @@ import os
 
 load_dotenv()
 app = Flask(__name__)
-app.config['SECRET_KEY'] = os.getenv("FLASK_KEY")
+
+APP_KEY = os.getenv("FLASK_KEY")
+
+print("APP_KEY", APP_KEY)
+
+app.config['SECRET_KEY'] = os.getenv("APP_KEY")
 
 
 @app.route("/")
@@ -14,4 +19,4 @@ def hello_world():
 
 
 if __name__ == "__main__":
-    app.run(debug=True, port=5000)
+    app.run(debug=True, port=8000)
